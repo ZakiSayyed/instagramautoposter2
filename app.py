@@ -165,7 +165,7 @@ def add_post(image_path, caption, scheduled_time, url, dontuse):
         "image_url": url,
         "dont_use_until": str(dontuse)
     }
-    supabase.table("postsdb").insert(data).execute()
+    supabase.table("postsdb_gf").insert(data).execute()
 
 def update_resuseable_posts(post_id, caption, scheduled_time, dontuse):
     data = {
@@ -175,7 +175,7 @@ def update_resuseable_posts(post_id, caption, scheduled_time, dontuse):
         "dont_use_until": str(dontuse)
     }
 
-    response = supabase.table("postsdb") \
+    response = supabase.table("postsdb_gf") \
         .update(data) \
         .eq("id", post_id) \
         .execute()
@@ -184,7 +184,7 @@ def update_resuseable_posts(post_id, caption, scheduled_time, dontuse):
 
 # Update a single column in a post by post ID
 def update_post(post_id, colname, value):
-    response = supabase.table("postsdb") \
+    response = supabase.table("postsdb_gf") \
         .update({colname: str(value)}) \
         .eq("id", post_id) \
         .execute()
@@ -192,13 +192,13 @@ def update_post(post_id, colname, value):
 
 # Retrieve all posts ordered by scheduled time (ascending)
 def get_all_posts():
-    response = supabase.table("postsdb").select("*") \
+    response = supabase.table("postsdb_gf").select("*") \
         .order("scheduled_time", desc=False) \
         .execute()
     return response.data if response.data else []
 
 def delete_post(post_id):
-    supabase.table("postsdb") \
+    supabase.table("postsdb_gf") \
         .delete() \
         .eq("id", post_id) \
         .execute()
