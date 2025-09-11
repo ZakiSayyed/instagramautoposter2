@@ -114,7 +114,7 @@ def update_posting_configs(num_of_posts, frequency, dont_use_until):
         ]
 
         for update in updates:
-            response = supabase.table("config") \
+            response = supabase.table("config_gf") \
                 .update({"config_value": update["config_value"]}) \
                 .eq("config_name", update["config_name"]) \
                 .execute()
@@ -131,7 +131,7 @@ def fetch_posting_configs():
     try:
         config_keys = ["num_of_posts", "frequency", "dontuseuntil"]
 
-        response = supabase.table("config") \
+        response = supabase.table("config_gf") \
             .select("config_name, config_value") \
             .in_("config_name", config_keys) \
             .execute()
